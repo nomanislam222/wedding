@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Make a personal invitation link</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Josefin+Sans:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Josefin Sans','Hind Siliguri',sans-serif;background:#f8f3ea;color:#3b2529;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:440px;background:#fffaf0;border:1px solid rgba(75,43,51,.14);border-radius:22px;padding:30px 22px;box-shadow:0 30px 60px -40px rgba(75,43,51,.6);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#1d8a8f,#f2a12e)}
+h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1.1;margin:6px 0 6px}
+p{font-size:15px;line-height:1.5;opacity:.85}
+label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#0e5f63;margin:22px 0 8px}
+input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(29,138,143,.45);background:#fff;outline:none}
+input:focus{border-color:#1d8a8f;box-shadow:0 0 0 3px rgba(29,138,143,.15)}
+.out{margin-top:16px;padding:14px;border-radius:14px;background:#f8f3ea;border:1px dashed rgba(75,43,51,.25);font-size:14px;word-break:break-all;min-height:50px}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+a,button{flex:1;min-width:130px;text-align:center;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 12px;border-radius:30px;border:1px solid #1d8a8f;color:#0e5f63;background:none;text-decoration:none;cursor:pointer}
+.solid{background:#1d8a8f;color:#fffaf0}
+small{display:block;margin-top:16px;font-size:12px;opacity:.7;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+  <p style="letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:#d9861a">For the groom</p>
+  <h1>Personal invitation link</h1>
+  <p>Type a guest's name. Their name will appear on the invitation when they open this link.<br>অতিথির নাম লিখুন — লিংক খুললে তাঁর নাম দেখাবে।</p>
+  <label for="nm">Guest name / অতিথির নাম</label>
+  <input id="nm" placeholder="e.g. Karim Uncle / করিম চাচা" autocomplete="off">
+  <div class="out" id="out">https://nomanislam222.github.io/wedding/</div>
+  <div class="btns">
+    <button class="solid" id="copy">Copy link</button>
+    <a id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+  <small>Tip: the main link without a name always works too: https://nomanislam222.github.io/wedding/</small>
+</div>
+<script>
+var base="https://nomanislam222.github.io/wedding/", nm=document.getElementById("nm"), out=document.getElementById("out"), wa=document.getElementById("wa");
+function upd(){ var n=nm.value.trim().replace(/\s+/g,"-"); var url=n?base+"?to="+encodeURIComponent(n):base; out.textContent=url;
+  wa.href="https://wa.me/?text="+encodeURIComponent("Assalamu Alaikum"+(nm.value.trim()?" "+nm.value.trim():"")+"! You are warmly invited to our wedding 🤍\n"+url); return url; }
+nm.addEventListener("input",upd); upd();
+document.getElementById("copy").addEventListener("click",function(){ var u=upd(), b=this;
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ b.textContent="Copied ✓"; setTimeout(function(){ b.textContent="Copy link"; },1800); }).catch(function(){ window.prompt("Copy:",u); }); });
+</script>
+</body>
+</html>

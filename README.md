@@ -11,6 +11,13 @@ Live link (this never changes): **https://nomanislam222.github.io/wedding/**
 
 The website updates at the same link in about 1–2 minutes. If you still see the old version, refresh the page.
 
+## Personal link for a guest
+
+Add the guest's name to the end of the link, and their name appears on the invitation:
+`https://nomanislam222.github.io/wedding/?to=Karim-Uncle`
+
+Or open **https://nomanislam222.github.io/wedding/make.html**, type the name, and copy or send the link.
+
 ## Files
 
 - `config.js` — all the wedding details (the only file you normally edit)
