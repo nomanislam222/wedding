@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/img/bg-hero.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Nunito:wght@400;600&family=Amiri:wght@400;700&family=Galada&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Nunito:wght@400;600&family=Amiri:wght@400;700&family=Tiro+Bangla&family=Galada&display=swap" rel="stylesheet">
 <style>
 /* Fonts: personal-use licences (see assets/fonts). Files are used unmodified. */
 @font-face{font-family:'Cinderela';src:url('assets/fonts/CinderelaPersonalUseRegular-RDvM.ttf') format('truetype');font-display:swap}
@@ -109,6 +109,19 @@ body.lang-bn #nav span{font-size:11px}
 .bq picture,.bq img{display:block;width:100%;height:auto}
 .bq img{filter:drop-shadow(0 18px 22px rgba(109,15,34,.28));animation:bqFloat 6s ease-in-out 2.4s infinite;transform-origin:50% 90%}
 @keyframes bloomIn{to{opacity:1;transform:none;filter:none}}
+/* personal note that replaces the bouquet on personal links */
+.gcard{position:relative;width:min(82vw,310px);margin:8px auto 10px;padding:16px 18px 18px;border-radius:22px;text-align:center;
+  background:linear-gradient(165deg,rgba(255,255,255,.95),rgba(253,231,236,.9));border:1px solid rgba(163,18,63,.16);
+  box-shadow:0 22px 40px -26px rgba(109,15,34,.55),inset 0 0 0 5px rgba(255,255,255,.65),inset 0 0 0 6px rgba(214,58,108,.14);
+  opacity:0;transform:scale(.6) translateY(10px);filter:blur(8px);animation:bloomIn 1.5s cubic-bezier(.2,.9,.25,1.15) .7s forwards}
+.gcard[hidden]{display:none}
+.gc-orn{display:block;width:110px;height:15px;margin:0 auto 6px;color:var(--rose)}
+.gc-dear{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose)}
+.gc-name{font-family:var(--name);font-size:clamp(30px,9.4vw,40px);line-height:1.35;color:var(--rose-d);padding:.1em .2em 0;overflow-wrap:anywhere}
+.gc-msg{margin-top:8px;font-size:16.5px;line-height:1.5;color:var(--wine);white-space:pre-line;overflow-wrap:anywhere}
+.gc-name:empty,.gc-msg:empty{display:none}
+.gcard.only-msg .gc-dear{display:none}.gcard.only-msg .gc-msg{margin-top:2px}
+.gcard.has-msg .gc-msg::before{content:"\201C"}.gcard.has-msg .gc-msg::after{content:"\201D"}
 @keyframes bqFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
 .occasion{font-size:18px;line-height:1.35;color:var(--rose-d);opacity:0;animation:fade 1s ease 3.2s forwards}
 body.lang-bn .occasion{font-size:15px}
@@ -484,6 +497,12 @@ body:not(.lang-bn) .toast{font-size:15px}
     <div class="arch">
       <p class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
       <div class="bq"><picture><source srcset="assets/img/bouquet.webp" type="image/webp"><img src="assets/img/bouquet.png" alt="Bouquet of roses" width="620" height="603"></picture></div>
+      <div class="gcard" id="gCard" hidden>
+        <svg class="gc-orn" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8h44M74 8h44" stroke="currentColor" stroke-width=".8" fill="none"/><path d="M60 14c-6-4-10-6.5-10-9.8A3.6 3.6 0 0160 2.6a3.6 3.6 0 0110 1.6C70 7.5 66 10 60 14z" fill="currentColor"/><circle cx="48" cy="8" r="1.4" fill="currentColor"/><circle cx="72" cy="8" r="1.4" fill="currentColor"/></svg>
+        <p class="gc-dear" id="gcDear">Dear</p>
+        <p class="gc-name" id="gcName"></p>
+        <p class="gc-msg" id="gcMsg"></p>
+      </div>
       <p class="dear" id="introDear" hidden></p>
       <h1 class="invited" id="invited"></h1>
       <p class="occasion" data-t="ui.occasion"></p>
@@ -676,7 +695,10 @@ var UI = {
 var lang = "en";  /* English only */
 try{ localStorage.removeItem("wlang"); }catch(e){}
 var guest="";
-try{ guest=(new URLSearchParams(location.search).get("to")||"").replace(/[-_+]+/g," ").replace(/\s+/g," ").trim().slice(0,48); }catch(e){}
+var gmsg="";
+try{ var qs=new URLSearchParams(location.search);
+  guest=(qs.get("to")||"").replace(/[-_+]+/g," ").replace(/\s+/g," ").trim().slice(0,48);
+  gmsg=(qs.get("m")||qs.get("msg")||"").replace(/\r/g,"").replace(/\n{3,}/g,"\n\n").trim().slice(0,180); }catch(e){}
 
 var BN="০১২৩৪৫৬৭৮৯";
 function bnNum(s){ return String(s).replace(/[0-9]/g,function(d){return BN[d];}); }
@@ -879,7 +901,12 @@ function applyLang(){
   document.querySelectorAll(".ini-b").forEach(function(el){ el.textContent=(W.bride.short.en||"A").charAt(0); });
   document.querySelectorAll(".ini-g").forEach(function(el){ el.textContent=(W.groom.short.en||"N").charAt(0); });
   var dear=document.getElementById("introDear"), gd=document.getElementById("guestDear");
-  if(guest){ dear.hidden=false; dear.textContent=(lang==="bn"?"প্রিয় ":"Dear ")+guest+","; gd.textContent=(lang==="bn"?"প্রিয় ":"Dear ")+guest+","; }
+  if(guest||gmsg){ /* personal link: the note takes the bouquet's place */
+    var gc=document.getElementById("gCard"); gc.hidden=false; document.querySelector("#intro .bq").style.display="none";
+    document.getElementById("gcName").textContent=guest?guest+(gmsg?",":""):"";
+    document.getElementById("gcMsg").textContent=gmsg;
+    gc.classList.toggle("has-msg",!!gmsg); gc.classList.toggle("only-msg",!guest); }
+  if(guest){ gd.textContent="Dear "+guest+","; }
   else gd.textContent=T("dearGuest");
   var dn=intl(W.duaWhatsApp||(W.rsvp||[])[0]||"");
   document.getElementById("duaBtn").href="https://wa.me/"+dn+"?text="+encodeURIComponent(T("duaText")+(guest?" — "+guest:""));

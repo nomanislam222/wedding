@@ -9,39 +9,56 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Josefin Sans','Hind Siliguri',sans-serif;background:#fdf1f4;color:#3b2529;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:100%;max-width:440px;background:#fffafb;border:1px solid rgba(75,43,51,.14);border-radius:22px;padding:30px 22px;box-shadow:0 30px 60px -40px rgba(75,43,51,.6);position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#d63a6c,#c9a25d)}
+.card{width:100%;max-width:460px;background:#fffafb;border:1px solid rgba(75,43,51,.14);border-radius:22px;padding:30px 22px;box-shadow:0 30px 60px -40px rgba(75,43,51,.6);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#a3123f,#e0607f,#f7b6c8)}
 h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:34px;line-height:1.1;margin:6px 0 6px}
 p{font-size:15px;line-height:1.5;opacity:.85}
-label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a3123f;margin:22px 0 8px}
-input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(214,58,108,.45);background:#fff;outline:none}
-input:focus{border-color:#d63a6c;box-shadow:0 0 0 3px rgba(214,58,108,.15)}
-.out{margin-top:16px;padding:14px;border-radius:14px;background:#fdf1f4;border:1px dashed rgba(75,43,51,.25);font-size:14px;word-break:break-all;min-height:50px}
+label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a3123f;margin:22px 0 8px}
+label span{letter-spacing:.05em;text-transform:none;color:#8a6a70;font-size:12px}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid rgba(214,58,108,.45);background:#fff;outline:none;color:#3b2529}
+textarea{resize:vertical;min-height:150px;line-height:1.45}
+input:focus,textarea:focus{border-color:#d63a6c;box-shadow:0 0 0 3px rgba(214,58,108,.15)}
+.out{margin-top:20px;padding:14px;border-radius:14px;background:#fdf1f4;border:1px dashed rgba(75,43,51,.25);font-size:13px;word-break:break-all;min-height:50px}
 .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 a,button{flex:1;min-width:130px;text-align:center;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 12px;border-radius:30px;border:1px solid #d63a6c;color:#a3123f;background:none;text-decoration:none;cursor:pointer}
-.solid{background:#d63a6c;color:#fffafb}
+.solid{background:#c2185b;border-color:#c2185b;color:#fffafb}
+.full{flex-basis:100%}
 small{display:block;margin-top:16px;font-size:12px;opacity:.7;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="card">
-  <p style="letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:#c9a25d">For the groom</p>
+  <p style="letter-spacing:.3em;font-size:11px;text-transform:uppercase;color:#c2185b">For the groom</p>
   <h1>Personal invitation link</h1>
-  <p>Type a guest's name. Their name will appear on the invitation when they open this link.<br>অতিথির নাম লিখুন — লিংক খুললে তাঁর নাম দেখাবে।</p>
-  <label for="nm">Guest name / অতিথির নাম</label>
-  <input id="nm" placeholder="e.g. Karim Uncle / করিম চাচা" autocomplete="off">
+  <p>Write the guest's name and a short message. When they open the link, your note appears on the first page in place of the flower bouquet.</p>
+
+  <label for="nm">Guest name</label>
+  <input id="nm" placeholder="e.g. Karim Uncle" autocomplete="off" maxlength="48">
+
+  <label for="msg">Short message <span id="cnt">0 / 180</span></label>
+  <textarea id="msg" maxlength="180" placeholder="e.g. Your blessings mean the world to us. We would be honoured to have you with us."></textarea>
+
   <div class="out" id="out">https://nomanislam222.github.io/wedding/</div>
   <div class="btns">
     <button class="solid" id="copy">Copy link</button>
     <a id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <a id="pv" class="full" target="_blank" rel="noopener">Preview the invitation</a>
   </div>
-  <small>Tip: the main link without a name always works too: https://nomanislam222.github.io/wedding/</small>
+  <small>Both boxes are optional. Leave them empty and the normal invitation (with the bouquet) opens: https://nomanislam222.github.io/wedding/</small>
 </div>
 <script>
-var base="https://nomanislam222.github.io/wedding/", nm=document.getElementById("nm"), out=document.getElementById("out"), wa=document.getElementById("wa");
-function upd(){ var n=nm.value.trim().replace(/\s+/g,"-"); var url=n?base+"?to="+encodeURIComponent(n):base; out.textContent=url;
-  wa.href="https://wa.me/?text="+encodeURIComponent("Assalamu Alaikum"+(nm.value.trim()?" "+nm.value.trim():"")+"! You are warmly invited to our wedding 🤍\n"+url); return url; }
-nm.addEventListener("input",upd); upd();
+var base="https://nomanislam222.github.io/wedding/",
+    nm=document.getElementById("nm"), msg=document.getElementById("msg"), out=document.getElementById("out"),
+    wa=document.getElementById("wa"), pv=document.getElementById("pv"), cnt=document.getElementById("cnt");
+function upd(){
+  var name=nm.value.trim(), m=msg.value.replace(/\r/g,"").trim(), q=[];
+  if(name) q.push("to="+encodeURIComponent(name.replace(/\s+/g,"-")));
+  if(m) q.push("m="+encodeURIComponent(m));
+  var url=base+(q.length?"?"+q.join("&"):"");
+  out.textContent=url; pv.href=url; cnt.textContent=msg.value.length+" / 180";
+  wa.href="https://wa.me/?text="+encodeURIComponent("Assalamu Alaikum"+(name?" "+name:"")+"! You are warmly invited to our wedding 🤍\n"+url);
+  return url; }
+nm.addEventListener("input",upd); msg.addEventListener("input",upd); upd();
 document.getElementById("copy").addEventListener("click",function(){ var u=upd(), b=this;
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ b.textContent="Copied ✓"; setTimeout(function(){ b.textContent="Copy link"; },1800); }).catch(function(){ window.prompt("Copy:",u); }); });
 </script>
