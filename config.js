@@ -27,19 +27,20 @@ window.WEDDING = {
   },
 
   /* ---------------- THE THREE DAYS ----------------
-     dress = the colour code guests are invited to wear (name + colour). */
+     dress = the colour theme for each day (name + colour). video = animation shown on the card (.mp4 + .jpg). */
   events: [
     {
       short:   { en: "Wedding", bn: "বিবাহ" },
       title:   { en: "The Wedding Day", bn: "শুভ বিবাহ" },
       date:    "2027-01-01",
-      start:   "",            // e.g. "15:00"  (empty = time to be announced)
-      end:     "",
-      venue:   { en: "", bn: "" },     // empty = "to be announced"
-      address: { en: "", bn: "" },
-      mapSearch: "",
-      mapLink: "",
+      start:   "12:00",
+      end:     "17:00",
+      venue:   { en: "Town Club", bn: "টাউন ক্লাব" },
+      address: { en: "Chapainawabganj", bn: "চাঁপাইনবাবগঞ্জ" },
+      mapSearch: "Town Club, Chapainawabganj",
+      mapLink: "https://maps.app.goo.gl/fJqEXWZWRtnLf6e99",
       picture: "rings",
+      video: "assets/video/town-club",
       dress: [
         { name: { en: "Off-white", bn: "অফ-হোয়াইট" }, color: "#f4eee0" },
         { name: { en: "Red",       bn: "লাল" },        color: "#b3172e" }
@@ -54,8 +55,9 @@ window.WEDDING = {
       venue:   { en: "Victoria Convention Hall", bn: "ভিক্টোরিয়া কনভেনশন হল" },
       address: { en: "Terokhadia Cityhut Road, Rajshahi", bn: "তেরখাদিয়া সিটিহাট রোড, রাজশাহী" },
       mapSearch: "Victoria Convention Hall, Rajshahi",
-      mapLink: "",
+      mapLink: "https://maps.app.goo.gl/QiDRCFdBVYCEZEzX7",
       picture: "hall",
+      video: "assets/video/victoria",
       dress: [
         { name: { en: "Sea green / Blue", bn: "সি-গ্রিন / নীল" }, color: "#2a8f86" },
         { name: { en: "Ice blue",         bn: "আইস ব্লু" },       color: "#cfe8f1" }
@@ -70,8 +72,9 @@ window.WEDDING = {
       venue:   { en: "Our Family Residence", bn: "নিজস্ব বাসভবন" },
       address: { en: "Noligram, Godagari, Rajshahi", bn: "নলীগ্রাম, গোদাগাড়ী, রাজশাহী" },
       mapSearch: "Godagari, Rajshahi",
-      mapLink: "",          // paste your exact Google Maps pin link here
+      mapLink: "https://maps.app.goo.gl/ng19PFGSNPva9k496",
       picture: "home",
+      video: "assets/video/residence",
       dress: [
         { name: { en: "Sky blue", bn: "আকাশি নীল" }, color: "#8ccbee" },
         { name: { en: "White",    bn: "সাদা" },      color: "#ffffff" }

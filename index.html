@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/img/bg-hero.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Nunito:wght@400;600&family=Amiri:wght@400;700&family=Tiro+Bangla:ital@0;1&family=Galada&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Nunito:wght@400;600&family=Amiri:wght@400;700&family=Galada&display=swap" rel="stylesheet">
 <style>
 /* Fonts: personal-use licences (see assets/fonts). Files are used unmodified. */
 @font-face{font-family:'Cinderela';src:url('assets/fonts/CinderelaPersonalUseRegular-RDvM.ttf') format('truetype');font-display:swap}
@@ -303,6 +303,8 @@ body.lang-bn .ev-day{font-size:14px}
 .ev h3{font-weight:400;font-size:34px;line-height:1.15;color:var(--wine);margin:2px 0 6px}
 body.lang-bn .ev h3{font-size:23px}
 .art{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 10px}
+.evvid{margin:8px auto 14px;max-width:420px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 26px -14px rgba(109,15,34,.45),inset 0 0 0 1px rgba(163,18,63,.12);cursor:pointer}
+.evvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .info{display:grid;gap:10px;margin-top:6px}
 .info div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
 .info svg{width:18px;height:18px;fill:var(--rose);margin-top:5px}
@@ -399,7 +401,7 @@ footer .bgimg{opacity:1}
 footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--blush) 0,rgba(236,140,170,.55) 6%,rgba(163,18,63,.25) 13%,rgba(42,6,16,0) 22%,rgba(42,6,16,.2) 45%,rgba(42,6,16,.45))}
 footer>*{position:relative;z-index:2}
 footer .lbl{font-size:24px;color:var(--gold-l)}
-footer .names{font-weight:400;font-size:clamp(54px,15vw,84px);line-height:1.15;margin:6px 0;padding:0 .1em}
+footer .names{font-weight:400;font-size:clamp(40px,11.2vw,64px);line-height:1.5;margin:6px 0;padding:.15em .2em .05em}
 body.lang-bn footer .names{font-size:clamp(36px,10vw,54px);line-height:1.4}
 footer .fam{font-size:22px;color:#fde7ec}
 body.lang-bn footer .fam,body.lang-bn footer .lbl{font-size:15.5px}
@@ -471,7 +473,6 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <div class="fab">
   <button id="musicBtn" aria-label="Music on/off"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1014 17V7h4V3z"/></svg></button>
-  <button id="langBtn" aria-label="Change language">বাংলা</button>
 </div>
 
 <!-- ============ INTRO ============ -->
@@ -644,7 +645,7 @@ var UI = {
     coupleEyebrow:"Two hearts, two families",coupleTitle:"The Bride & Groom",daughterOf:"Daughter of",sonOf:"Son of",
     storyEyebrow:"Our story",storyTitle:"How We Met",
     eventsEyebrow:"Save the dates",eventsTitle:"The Celebrations",eventsSub:"Three days of joy — each one complete only with you",
-    eventNo:"Day ",tba:"To be announced soon",tbaBoth:"Time & venue will be announced soon",dress:"Dress code",dressNote:"We would love to see you in these colours",
+    eventNo:"Day ",tba:"To be announced soon",tbaBoth:"Time & venue will be announced soon",dress:"Color Theme",dressNote:"",
     directions:"Directions",calendar:"Calendar",showMap:"Show map",
     guestsEyebrow:"With gratitude",guestsTitle:"To Our Honoured Guests",dearGuest:"Dear guest,",
     versesEyebrow:"Blessings",versesTitle:"From the Qur'an",
@@ -672,8 +673,8 @@ var UI = {
     nHome:"হোম",nCouple:"বর-কনে",nEvents:"অনুষ্ঠান",nDua:"দোয়া",nContact:"যোগাযোগ",lang:"English",moment:"মুহূর্ত ",
     duaText:"বারাকাল্লাহু লাকুমা, ওয়া বারাকা আলাইকুমা, ওয়া জামাআ বাইনাকুমা ফি খাইর। আল্লাহ নোমান ও আসিফাকে বরকত দান করুন। 🤍",weds:"ও"}
 };
-var lang = W.defaultLanguage === "bn" ? "bn" : "en";
-try{ var sv=localStorage.getItem("wlang"); if(sv==="en"||sv==="bn") lang=sv; }catch(e){}
+var lang = "en";  /* English only */
+try{ localStorage.removeItem("wlang"); }catch(e){}
 var guest="";
 try{ guest=(new URLSearchParams(location.search).get("to")||"").replace(/[-_+]+/g," ").replace(/\s+/g," ").trim().slice(0,48); }catch(e){}
 
@@ -691,7 +692,7 @@ function tStr(hm){ var h=+hm.split(":")[0], mi=+hm.split(":")[1];
   return (h%12||12)+":"+pad(mi)+" "+(h<12?"AM":"PM"); }
 function range(ev){ if(!ev.start) return ""; if(!ev.end) return tStr(ev.start);
   var a=tStr(ev.start), b=tStr(ev.end);
-  if(lang==="en" && (+ev.start.split(":")[0]<12)===(+ev.end.split(":")[0]<12)) a=a.replace(/ [AP]M$/,"");
+  if(lang==="en" && +ev.start.split(":")[0]!==12 && (+ev.start.split(":")[0]<12)===(+ev.end.split(":")[0]<12)) a=a.replace(/ [AP]M$/,"");
   return a+" – "+b; }
 function get(path){ var o=W; path.split(".").forEach(function(k){ o=o==null?o:o[k]; }); return o; }
 function tr(v){ if(v==null) return ""; if(typeof v==="string") return v; return v[lang]||v.en||""; }
@@ -820,19 +821,22 @@ function buildEvents(){ var box=document.getElementById("eventList"), h="";
     h+='<article class="ev card rv" id="ev'+i+'" style="--c1:'+((c[0]||{}).color||"#d63a6c")+';--c2:'+((c[1]||{}).color||"#c9a25d")+'">'+
       '<div class="ev-head">'+roseMark()+'<span class="ev-tag" data-k="eventNo" data-n="'+(i+1)+'"></span></div>'+
       '<div class="ev-date"><b data-ev="dnum" data-i="'+i+'"></b><small data-ev="mon3" data-i="'+i+'"></small></div>'+
-      '<div class="ev-body"><span class="ev-day" data-ev="full" data-i="'+i+'"></span><h3 data-t="events.'+i+'.title"></h3>'+pic+
+      '<div class="ev-body"><span class="ev-day" data-ev="full" data-i="'+i+'"></span><h3 data-t="events.'+i+'.title"></h3>'+(ev.video?'<div class="evvid"><video muted playsinline preload="none" poster="'+esc(ev.video)+'.jpg" aria-hidden="true"><source src="'+esc(ev.video)+'.mp4" type="video/mp4"></video></div>':pic)+
       '<div class="info">'+((!ev.start&&!hasVenue)?'<div>'+ICON.clock+'<p><strong class="tba" data-k="tbaBoth"></strong></p></div>':
         '<div>'+ICON.clock+'<p><strong data-ev="time" data-i="'+i+'"></strong></p></div>'+
         '<div>'+ICON.pin+'<p>'+(hasVenue?'<strong data-t="events.'+i+'.venue"></strong><span data-t="events.'+i+'.address"></span>':'<strong class="tba" data-k="tba"></strong>')+'</p></div>')+'</div>'+
-      (c.length?'<div class="dress"><span class="lbl" data-k="dress"></span><div class="sw">'+c.map(function(d,j){ return '<div><i style="--c:'+d.color+'"></i><span data-t="events.'+i+'.dress.'+j+'.name"></span></div>'; }).join("")+'</div><p data-k="dressNote"></p></div>':'')+
+      (c.length?'<div class="dress"><span class="lbl" data-k="dress"></span><div class="sw">'+c.map(function(d,j){ return '<div><i style="--c:'+d.color+'"></i><span data-t="events.'+i+'.dress.'+j+'.name"></span></div>'; }).join("")+'</div></div>':'')+
       '<div class="btns">'+(hasVenue?'<a class="btn solid" target="_blank" rel="noopener" href="'+esc(mapUrl(ev))+'">'+ICON.pin+'<span data-k="directions"></span></a>':'')+
       '<button class="btn cal" data-i="'+i+'">'+ICON.cal+'<span data-k="calendar"></span></button></div>'+
-      (hasVenue?'<details class="map" data-i="'+i+'"><summary data-k="showMap"></summary></details>':'')+'</div></article>'; });
+      '</div></article>'; });
   box.innerHTML=h;
   box.querySelectorAll("button.cal").forEach(function(b){ b.addEventListener("click",function(){ var ev=W.events[+b.dataset.i];
     if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&"ontouchend" in document)) ics(ev); else window.open(gcal(ev),"_blank","noopener"); }); });
-  box.querySelectorAll("details.map").forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open&&!d.querySelector("iframe")){ var ev=W.events[+d.dataset.i];
-    var f=document.createElement("iframe"); f.loading="lazy"; f.title="Map"; f.src="https://maps.google.com/maps?q="+encodeURIComponent(ev.mapSearch||ev.venue.en)+"&z=15&output=embed"; d.appendChild(f);} }); }); }
+  /* each building animation plays once when its card comes into view, then rests on the finished drawing; tap to replay */
+  box.querySelectorAll(".evvid video").forEach(function(v){ v.muted=true;
+    v.parentNode.addEventListener("click",function(){ try{ v.currentTime=0; v.play(); }catch(e){} });
+    if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!v.dataset.played){ v.dataset.played="1"; v.preload="auto"; var p=v.play(); if(p&&p.catch) p.catch(function(){}); io.disconnect(); } }); },{threshold:.45}); io.observe(v); }
+  }); }
 function intl(n){ var c=String(n).replace(/\D/g,""); return c.indexOf("880")===0?c:"88"+c; }
 function buildRsvp(){ var h="";
   (W.rsvp||[]).forEach(function(n){ h+='<div class="phone"><span class="n" data-num="'+esc(n)+'"></span><div class="btns">'+
@@ -879,11 +883,9 @@ function applyLang(){
   else gd.textContent=T("dearGuest");
   var dn=intl(W.duaWhatsApp||(W.rsvp||[])[0]||"");
   document.getElementById("duaBtn").href="https://wa.me/"+dn+"?text="+encodeURIComponent(T("duaText")+(guest?" — "+guest:""));
-  document.getElementById("langBtn").textContent=T("lang");
   if(!document.body.classList.contains("opened")) setInvited();
   tick(true);
 }
-document.getElementById("langBtn").addEventListener("click",function(){ lang=lang==="en"?"bn":"en"; try{localStorage.setItem("wlang",lang);}catch(e){} applyLang(); });
 
 /* ---------- countdown ---------- */
 var cd={d:document.getElementById("cdD"),h:document.getElementById("cdH"),m:document.getElementById("cdM"),s:document.getElementById("cdS")}, last={};
