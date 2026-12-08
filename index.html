@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noman Weds Asifa · Wedding Invitation · 1 January 2027</title>
-<meta name="description" content="You are invited to the wedding of MD Noman Islam and Mst. Asifa Aktar — Friday, 1 January 2027, with receptions on 2 and 4 January in Rajshahi.">
+<meta name="description" content="You are invited to the wedding of Md Noman Islam and Mst. Asifa Aktar — Friday, 1 January 2027, with receptions on 2 and 4 January in Rajshahi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nomanislam222.github.io/wedding/">
 <meta property="og:title" content="Noman Weds Asifa — You are invited">
@@ -167,12 +167,12 @@ body.opened .hero-in>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animati
 body.opened .ring .d{stroke-dashoffset:0}
 body.opened .ring .lf{transform:scale(1)}
 .names{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;line-height:.95}
-.names .nm{font-size:clamp(56px,16vw,90px);padding:.06em .18em;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
+.names .nm{font-size:clamp(46px,13.2vw,74px);line-height:1.25;padding:.12em .22em .06em;clip-path:inset(-60% 100% -60% -30%);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
 body.lang-bn .names .nm{font-size:clamp(46px,13vw,70px);line-height:1.25}
-body.opened .names .nm{clip-path:inset(-20% -10% -20% -10%)}
+body.opened .names .nm{clip-path:inset(-60% -30% -60% -30%)}
 body.opened .names .nm.b{transition-delay:1s}
 body.opened .names .nm.g{transition-delay:2.3s}
-.names .amp{font-size:clamp(30px,8.5vw,42px);margin:-.1em 0;color:var(--rose-d);opacity:0;transform:scale(.4) rotate(-20deg);transition:all 1s cubic-bezier(.3,1.6,.5,1) 2s}
+.names .amp{font-size:clamp(30px,8.5vw,42px);margin:-.25em 0 -.15em;color:var(--rose-d);opacity:0;transform:scale(.4) rotate(-20deg);transition:all 1s cubic-bezier(.3,1.6,.5,1) 2s}
 body.opened .names .amp{opacity:1;transform:none}
 .hdate{position:relative;z-index:2;display:flex;align-items:center;gap:12px;margin-top:4px;color:var(--wine);font-size:clamp(20px,5.6vw,26px);white-space:nowrap}
 .hdate b{font-family:var(--num);font-weight:400;letter-spacing:.06em}
@@ -503,9 +503,9 @@ body:not(.lang-bn) .toast{font-size:15px}
     <div class="ring" style="--i:1">
       <svg id="ringSvg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
       <div class="names">
-        <span class="nm rosegold b" data-t="groom.short"></span>
-        <span class="nm amp" data-t="ui.weds"></span>
-        <span class="nm rosegold g" data-t="bride.short"></span>
+        <span class="nm rosegold b" data-t="bride.short"></span>
+        <span class="amp ai">&amp;</span>
+        <span class="nm rosegold g" data-t="groom.short"></span>
       </div>
     </div>
     <div class="hdate" style="--i:2"><i></i><span id="heroDate"></span><i></i></div>
@@ -519,7 +519,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 <section id="countdown" class="sec">
   <img class="bgimg" src="assets/img/bg-dark.jpg" alt="" loading="lazy">
   <div class="wrap">
-    <div class="head"><span class="lbl" data-t="ui.countEyebrow"></span><h2><span data-t="ui.countTitle"></span></h2><p id="cdFor"></p></div>
+    <div class="head"><h2><span data-t="ui.countTitle"></span></h2><p id="cdFor"></p></div>
     <div class="count rv" id="cdBox">
       <div class="unit"><b id="cdD">00</b><small data-t="ui.days"></small></div>
       <div class="unit"><b id="cdH">00</b><small data-t="ui.hours"></small></div>
@@ -698,7 +698,8 @@ function tr(v){ if(v==null) return ""; if(typeof v==="string") return v; return 
 function T(k){ return UI[lang][k]!=null?UI[lang][k]:UI.en[k]; }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 /* show & in Bodoni italic inside body text */
-function setTxt(el,s){ if(/&/.test(s)){ el.innerHTML=esc(s).replace(/&amp;/g,'<span class="ai">&amp;</span>'); } else el.textContent=s; }
+function setTxt(el,s){ if(el.classList&&el.classList.contains("par")&&/ & | ও /.test(s)){ el.innerHTML=s.split(/( & | ও )/).map(function(part){ return / & /.test(part)?' <span class="ai">&amp;</span> ':(/ ও /.test(part)?' ও ':'<span style="white-space:nowrap">'+esc(part)+'</span>'); }).join(""); return; }
+  if(/&/.test(s)){ el.innerHTML=esc(s).replace(/&amp;/g,'<span class="ai">&amp;</span>'); } else el.textContent=s; }
 
 /* ---------- hero ring with laurel ---------- */
 (function(){

@@ -21,9 +21,9 @@ window.WEDDING = {
   },
 
   groom: {
-    name:    { en: "MD Noman Islam", bn: "মোঃ নোমান ইসলাম" },
+    name:    { en: "Md Noman Islam", bn: "মোঃ নোমান ইসলাম" },
     short:   { en: "Noman",          bn: "নোমান" },
-    parents: { en: "MD Tariqul Islam & Most Nazmin Khatun", bn: "মোঃ তরিকুল ইসলাম ও মোসাঃ নাজমিন খাতুন" }
+    parents: { en: "Md Tariqul Islam & Most Nazmin Khatun", bn: "মোঃ তরিকুল ইসলাম ও মোসাঃ নাজমিন খাতুন" }
   },
 
   /* ---------------- THE THREE DAYS ----------------
@@ -90,14 +90,8 @@ window.WEDDING = {
     {
       icon: "cake",
       title: { en: "A Beautiful Coincidence", bn: "এক সুন্দর কাকতালীয় দিন" },
-      text:  { en: "As Allah would have it, that very day was her birthday. We came to see her, and became part of her celebration. We took it as a sign of barakah.",
-               bn: "আল্লাহর ইচ্ছায় সেই দিনটিই ছিল তার জন্মদিন। আমরা গিয়েছিলাম তাকে দেখতে—আর হয়ে গেলাম তার জন্মদিনের আনন্দের অংশ। আমরা একে বরকতের নিদর্শন হিসেবেই দেখি।" }
-    },
-    {
-      icon: "chat",
-      title: { en: "Getting to Know Each Other", bn: "কথা বলা শুরু" },
-      text:  { en: "In the days that followed we started talking, and slowly two families became one.",
-               bn: "এরপর আমাদের কথা হতে থাকে, আর ধীরে ধীরে দুটি পরিবার এক হয়ে যায়।" }
+      text:  { en: "As Allah would have it, that very day was her birthday. We took it as a sign of barakah.",
+               bn: "আল্লাহর ইচ্ছায় সেই দিনটিই ছিল তার জন্মদিন। আমরা একে বরকতের নিদর্শন হিসেবেই দেখি।" }
     },
     {
       icon: "rings",
@@ -139,7 +133,7 @@ window.WEDDING = {
   rsvp: ["01740654911", "01706129252"],
 
   families: {
-    en: "The families of MD Tariqul Islam & Md. Asaduzzaman",
+    en: "The families of Md Tariqul Islam & Md. Asaduzzaman",
     bn: "মোঃ তরিকুল ইসলাম ও মোঃ আসাদুজ্জামান-এর পরিবার"
   },
 
