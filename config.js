@@ -107,18 +107,13 @@ window.WEDDING = {
     }
   ],
 
-  note: {
-    en: "I made this little website myself, for every one of you. Ours is a story arranged by our families and written by Allah. All we ask of you is your du'a — that He blesses this new beginning and keeps us together in goodness.",
-    bn: "এই ছোট্ট ওয়েবসাইটটি আমি নিজ হাতে বানিয়েছি, আপনাদের প্রত্যেকের জন্য। আমাদের গল্পটি পরিবারের আয়োজনে, আল্লাহর লিখে রাখা। আপনাদের কাছে আমাদের একটাই চাওয়া—দোয়া, যেন আল্লাহ এই নতুন শুরুকে বরকতময় করেন এবং আমাদের কল্যাণের সাথে একসাথে রাখেন।"
-  },
-
   /* ---------------- TO OUR GUESTS ---------------- */
   guestMessage: {
     en: "A wedding is not made beautiful by its venue or its decorations — it is made beautiful by the people who come with love in their hearts. You are one of those people. Your presence will honour us, your smile will brighten our day, and your du'a is the most precious gift we could ever receive. Thank you, from the bottom of our hearts, for being part of our story.",
     bn: "একটি বিয়ে সুন্দর হয় তার আয়োজনে বা সাজসজ্জায় নয়—সুন্দর হয় ভালোবাসা নিয়ে আসা মানুষগুলোর উপস্থিতিতে। আপনি সেই মানুষদেরই একজন। আপনার উপস্থিতি আমাদের সম্মানিত করবে, আপনার হাসি আমাদের দিনটিকে আলোকিত করবে, আর আপনার দোয়াই আমাদের জন্য সবচেয়ে মূল্যবান উপহার। আমাদের গল্পের অংশ হওয়ার জন্য হৃদয়ের গভীর থেকে কৃতজ্ঞতা।"
   },
 
-  /* ---------------- QUR'AN & HADITH ----------------
+  /* ---------------- BLESSINGS: QUR'AN & DU'A ----------------
      "meaning" lines are plain-language renderings of the meaning. */
   verses: [
     {
@@ -126,20 +121,8 @@ window.WEDDING = {
       meaning: { en: "And among His signs is that He created for you spouses from among yourselves, so that you may find peace in them; and He placed between you love and mercy.",
                  bn: "আর তাঁর নিদর্শনসমূহের মধ্যে একটি হলো—তিনি তোমাদের জন্য তোমাদের মধ্য থেকেই জীবনসঙ্গী সৃষ্টি করেছেন, যাতে তোমরা তাদের কাছে প্রশান্তি পাও; এবং তিনি তোমাদের মাঝে ভালোবাসা ও দয়া সৃষ্টি করেছেন।" },
       source:  { en: "Surah Ar-Rum · 30:21", bn: "সূরা আর-রূম · ৩০:২১" }
-    },
-    {
-      arabic: "وَخَلَقْنَاكُمْ أَزْوَاجًا",
-      meaning: { en: "And We created you in pairs.", bn: "আর আমি তোমাদের সৃষ্টি করেছি জোড়ায় জোড়ায়।" },
-      source:  { en: "Surah An-Naba · 78:8", bn: "সূরা আন-নাবা · ৭৮:৮" }
     }
   ],
-
-  guestHadith: {
-    arabic: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ",
-    meaning: { en: "Whoever believes in Allah and the Last Day, let him honour his guest.",
-               bn: "যে ব্যক্তি আল্লাহ ও পরকালের প্রতি ঈমান রাখে, সে যেন তার অতিথিকে সম্মান করে।" },
-    source:  { en: "Sahih al-Bukhari 6018 · Sahih Muslim 47", bn: "সহীহ বুখারি ৬০১৮ · সহীহ মুসলিম ৪৭" }
-  },
 
   dua: {
     arabic: "بَارَكَ اللَّهُ لَكُمَا، وَبَارَكَ عَلَيْكُمَا، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
