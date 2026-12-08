@@ -167,7 +167,7 @@ body.lang-bn .openbtn{font-size:16px;padding:14px 28px}
 .hero-in>*{opacity:0}
 body.opened .hero-in>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.18s + .4s)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero-in .ar{font-size:23px;color:var(--wine);text-shadow:0 0 10px #fff,0 0 20px #fff,0 0 30px rgba(255,255,255,.9)}
+.hero-in .ar{font-size:24px;font-weight:700;color:#f3d58e;text-shadow:0 1px 1px rgba(90,6,28,.95),0 0 3px rgba(90,6,28,.8),0 0 10px rgba(90,6,28,.45)}
 .ring{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:8px 0 2px;display:flex;align-items:center;justify-content:center}
 .ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .d{fill:none;stroke:var(--gold);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease}
@@ -266,7 +266,7 @@ body.lang-bn .person h3{font-size:clamp(28px,8vw,36px)}
 .person .rel{font-size:21px;color:var(--rose);margin-top:6px}
 .person .par{font-size:23px;color:var(--wine);margin-top:0;line-height:1.35}
 body.lang-bn .person .rel{font-size:15px}body.lang-bn .person .par{font-size:16.5px}
-.amp{justify-self:center;font-size:44px;line-height:1.2;color:var(--gold-d)}
+.amp{justify-self:center;font-size:44px;line-height:1.2;color:var(--rose-d)}
 .subhead{margin:70px 0 26px}
 .subhead .lbl{font-size:22px;color:var(--rose)}
 .subhead h3{font-weight:400;font-size:clamp(40px,11vw,58px);line-height:1.15;color:var(--wine)}
@@ -300,7 +300,9 @@ body.lang-bn .step h4{font-size:21px}body.lang-bn .step p{font-size:16px;line-he
 .ev{overflow:hidden;position:relative;background:rgba(255,250,251,.96)}
 .ev-head{height:128px;position:relative;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
 .ev-head::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(255,255,255,.6),transparent 55%)}
-.ev-head svg{position:absolute;right:-26px;top:-30px;width:170px;height:170px;opacity:.6}
+.ev-head .pat{position:absolute;display:block;background:var(--pc);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+.ev-head .pat-f{--m:url(assets/img/mandala-full.png);right:-52px;top:-62px;width:206px;height:206px;animation:spin 120s linear infinite}
+.ev-head .pat-h{--m:url(assets/img/mandala-half.png);left:0;top:-4px;width:70px;height:138px}
 .ev-tag{position:absolute;left:18px;top:16px;background:rgba(255,250,251,.94);border-radius:20px;padding:4px 14px 3px;color:var(--wine);font-size:18px;border:1px solid rgba(201,162,93,.5)}
 body.lang-bn .ev-tag{font-size:13px;padding:6px 12px}
 .ev-date{position:absolute;left:18px;top:84px;width:92px;height:92px;border-radius:50%;background:#fffafb;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -785,6 +787,14 @@ function homeArt(){ var p=[];
   p.push([R(312,126,44,58)]); p.push([L(334,126,334,184)]); p.push([L(318,140,326,132)]); p.push([L(340,142,350,132)]);
   [[138,62],[176,70],[250,66],[300,72],[350,60]].forEach(function(c){ p.push([R(c[0],c[1],12,92-c[1])]); });
   return art(p); }
+/* mandala line-art on the card header, coloured to stand out on that day's gradient */
+function patterns(c){ var a=hx((c[0]||{}).color||"#d63a6c"), b=hx((c[1]||{}).color||"#c9a25d");
+  function pick(t){ var bg=mix(a,b,t); if(lum(bg)<.55) return "rgba(255,255,255,.6)";
+    var d=lum(a)<lum(b)?a:b; if(lum(d)>=.45) d=mix(d,[0,0,0],.5); return "rgba("+d.map(Math.round).join(",")+",.5)"; }
+  return '<i class="pat pat-h" style="--pc:'+pick(.2)+'"></i><i class="pat pat-f" style="--pc:'+pick(.55)+'"></i>'; }
+function hx(h){ h=h.replace("#",""); return [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16); }); }
+function mix(a,b,t){ return a.map(function(v,i){ return v+(b[i]-v)*t; }); }
+function lum(c){ return (.2126*c[0]+.7152*c[1]+.0722*c[2])/255; }
 function roseMark(){ /* soft rose medallion for card headers */
   var s='<svg viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2">';
   for(var r=20;r<=90;r+=14) s+='<circle r="'+r+'" stroke-opacity="'+(1-r/110).toFixed(2)+'"/>';
@@ -838,7 +848,7 @@ function buildEvents(){ var box=document.getElementById("eventList"), h="";
   (W.events||[]).forEach(function(ev,i){ var c=ev.dress||[], hasVenue=!!(ev.venue&&ev.venue.en);
     var pic=ev.picture==="hall"?hallArt():ev.picture==="home"?homeArt():ringsArt();
     h+='<article class="ev card rv" id="ev'+i+'" style="--c1:'+((c[0]||{}).color||"#d63a6c")+';--c2:'+((c[1]||{}).color||"#c9a25d")+'">'+
-      '<div class="ev-head">'+roseMark()+'<span class="ev-tag" data-k="eventNo" data-n="'+(i+1)+'"></span></div>'+
+      '<div class="ev-head">'+patterns(c)+'<span class="ev-tag" data-k="eventNo" data-n="'+(i+1)+'"></span></div>'+
       '<div class="ev-date"><b data-ev="dnum" data-i="'+i+'"></b><small data-ev="mon3" data-i="'+i+'"></small></div>'+
       '<div class="ev-body"><span class="ev-day" data-ev="full" data-i="'+i+'"></span><h3 data-t="events.'+i+'.title"></h3>'+(ev.video?'<div class="evvid"><video muted playsinline preload="none" poster="'+esc(ev.video)+'.jpg" aria-hidden="true"><source src="'+esc(ev.video)+'.mp4" type="video/mp4"></video></div>':pic)+
       '<div class="info">'+((!ev.start&&!hasVenue)?'<div>'+ICON.clock+'<p><strong class="tba" data-k="tbaBoth"></strong></p></div>':
