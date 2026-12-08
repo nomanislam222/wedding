@@ -139,8 +139,8 @@ window.WEDDING = {
   rsvp: ["01740654911", "01706129252"],
 
   families: {
-    en: "The families of Md. Asaduzzaman & MD Tariqul Islam",
-    bn: "মোঃ আসাদুজ্জামান ও মোঃ তরিকুল ইসলাম-এর পরিবার"
+    en: "The families of MD Tariqul Islam & Md. Asaduzzaman",
+    bn: "মোঃ তরিকুল ইসলাম ও মোঃ আসাদুজ্জামান-এর পরিবার"
   },
 
   /* Printed invitation cards shown on the site (files in the assets folder). */

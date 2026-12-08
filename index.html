@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Asifa &amp; Noman · Wedding Invitation · 1 January 2027</title>
-<meta name="description" content="You are invited to the wedding of Mst. Asifa Aktar and MD Noman Islam — Friday, 1 January 2027, with receptions on 2 and 4 January in Rajshahi.">
+<title>Noman Weds Asifa · Wedding Invitation · 1 January 2027</title>
+<meta name="description" content="You are invited to the wedding of MD Noman Islam and Mst. Asifa Aktar — Friday, 1 January 2027, with receptions on 2 and 4 January in Rajshahi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nomanislam222.github.io/wedding/">
-<meta property="og:title" content="Asifa & Noman — You are invited">
+<meta property="og:title" content="Noman Weds Asifa — You are invited">
 <meta property="og:description" content="Wedding · Friday 1 January 2027 · Receptions on 2 & 4 January, Rajshahi. Your presence and du'a would mean the world to us.">
 <meta property="og:image" content="https://nomanislam222.github.io/wedding/assets/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbe7ee">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a3123f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23e9cf98' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%23fbe7ee' font-family='serif' font-style='italic'%3EA%26N%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a3123f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23e9cf98' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' fill='%23fbe7ee' font-family='serif' font-style='italic'%3EN%26A%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/CinderelaPersonalUseRegular-RDvM.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/ZiaBaentsilDemoRounded-YE304.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/img/drapes.jpg" as="image">
+<link rel="preload" href="assets/img/bg-hero.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Nunito:wght@400;600&family=Amiri:wght@400;700&family=Tiro+Bangla:ital@0;1&family=Galada&display=swap" rel="stylesheet">
@@ -72,7 +72,9 @@ body.lang-bn #nav span{font-size:11px}
 /* ================= INTRO — curtains ================= */
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden}
 #intro.gone{visibility:hidden;pointer-events:none}
-.cur{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;transition:transform 2s cubic-bezier(.7,0,.2,1),filter 2s ease;will-change:transform}
+.cur{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;transition:transform 2s cubic-bezier(.7,0,.2,1),filter 2s ease;will-change:transform;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%,rgba(109,15,34,.12)),
+  repeating-linear-gradient(90deg,#f3a9be 0,#f9cbd8 14px,#fde3ea 22px,#f6bccb 32px,#ec97b0 46px,#f3a9be 56px)}
 .cur img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover}
 .cur.l{left:0;transform-origin:0 50%}.cur.l img{left:0}
 .cur.r{right:0;transform-origin:100% 50%}.cur.r img{right:0}
@@ -100,6 +102,7 @@ body.lang-bn #nav span{font-size:11px}
 .mring .rot{animation:spin 40s linear infinite;transform-origin:75px 75px}
 @keyframes drawc{to{stroke-dashoffset:0}}
 .mring .mono{font-size:44px;color:var(--rose-d);line-height:1;opacity:0;transform:scale(.6);animation:pop 1s cubic-bezier(.3,1.6,.5,1) 1.6s forwards;white-space:nowrap}
+.ofline .wd{font-size:22px;color:var(--gold-d)}
 .mring .mono i{font-size:30px;color:var(--gold-d);margin:0 4px}
 @keyframes pop{to{opacity:1;transform:none}}
 .dear{font-size:30px;color:var(--rose);line-height:1.2;margin-top:6px;opacity:0;animation:fade 1s ease 2.2s forwards}
@@ -125,9 +128,9 @@ body.lang-bn .openbtn{font-size:16px;padding:14px 28px}
 
 /* ================= HERO ================= */
 #hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 18px 60px}
-#hero .bgimg{transform:scale(1.18);animation:kenburns 26s ease-in-out infinite alternate}
-@keyframes kenburns{0%{transform:scale(1.18) translate(2%,1%)}100%{transform:scale(1.04) translate(-2%,-2%)}}
-#hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 55% at 50% 48%,rgba(255,246,249,.92) 0,rgba(255,240,245,.72) 45%,rgba(253,225,234,.25) 80%,rgba(163,18,63,.12) 100%)}
+#hero .bgimg{object-position:center 40%;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{0%{transform:scale(1.08)}100%{transform:scale(1)}}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 34% at 50% 46%,rgba(255,250,251,.75),rgba(255,250,251,0) 100%)}
 #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;background:linear-gradient(transparent,var(--blush))}
 .lights{position:absolute;top:0;left:0;right:0;height:0;z-index:2;pointer-events:none}
 .lights i{position:absolute;top:0;width:1px;background:linear-gradient(rgba(201,162,93,.0),rgba(201,162,93,.75));transform-origin:top center;animation:sway var(--d) ease-in-out infinite alternate}
@@ -142,7 +145,7 @@ body.lang-bn .openbtn{font-size:16px;padding:14px 28px}
 .hero-in>*{opacity:0}
 body.opened .hero-in>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.18s + .4s)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero-in .ar{font-size:23px;color:var(--rose-d)}
+.hero-in .ar{font-size:23px;color:var(--wine);text-shadow:0 0 10px #fff,0 0 20px #fff,0 0 30px rgba(255,255,255,.9)}
 .ring{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:8px 0 2px;display:flex;align-items:center;justify-content:center}
 .ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring .d{fill:none;stroke:var(--gold);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease}
@@ -153,12 +156,12 @@ body.opened .hero-in>*{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animati
 body.opened .ring .d{stroke-dashoffset:0}
 body.opened .ring .lf{transform:scale(1)}
 .names{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;line-height:.95}
-.names .nm{font-size:clamp(60px,18.5vw,96px);padding:.06em .18em;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
+.names .nm{font-size:clamp(56px,16vw,90px);padding:.06em .18em;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
 body.lang-bn .names .nm{font-size:clamp(46px,13vw,70px);line-height:1.25}
 body.opened .names .nm{clip-path:inset(-20% -10% -20% -10%)}
 body.opened .names .nm.b{transition-delay:1s}
 body.opened .names .nm.g{transition-delay:2.3s}
-.names .amp{font-size:clamp(34px,10vw,48px);margin:-.15em 0;color:var(--gold-d);opacity:0;transform:scale(.4) rotate(-20deg);transition:all 1s cubic-bezier(.3,1.6,.5,1) 2s}
+.names .amp{font-size:clamp(30px,8.5vw,42px);margin:-.1em 0;color:var(--gold-d);opacity:0;transform:scale(.4) rotate(-20deg);transition:all 1s cubic-bezier(.3,1.6,.5,1) 2s}
 body.opened .names .amp{opacity:1;transform:none}
 .hdate{position:relative;z-index:2;display:flex;align-items:center;gap:12px;margin-top:4px;color:var(--wine);font-size:clamp(20px,5.6vw,26px);white-space:nowrap}
 .hdate b{font-family:var(--num);font-weight:400;letter-spacing:.06em}
@@ -215,8 +218,8 @@ body.lang-bn .btn{font-size:14.5px;padding:12px 16px}
 
 /* countdown */
 #countdown{background:#2a0610;color:#fff}
-#countdown .bgimg{opacity:.85}
-#countdown::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(42,6,16,.55),rgba(109,15,34,.55) 60%,rgba(42,6,16,.8))}
+#countdown .bgimg{opacity:1}
+#countdown::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(42,6,16,.25),rgba(109,15,34,.1) 50%,rgba(42,6,16,.35))}
 #countdown .head h2{color:#fff}
 #countdown .head .lbl{color:var(--gold-l)}
 #countdown .head p{color:#fde3ea}
@@ -231,21 +234,17 @@ body.lang-bn .unit small{font-size:13px}
 .cd-done{font-size:26px;color:#fff}
 
 /* couple + story */
-#couple{background:var(--blush)}
-#couple .bgimg{opacity:.08;mix-blend-mode:multiply}
+#couple,#guests,#contacts,#cards{background:radial-gradient(55% 28% at 0% 0%,rgba(214,58,108,.10),transparent 70%),radial-gradient(55% 28% at 100% 100%,rgba(179,18,46,.09),transparent 70%),var(--blush)}
 .couple{display:grid;gap:18px;grid-template-columns:1fr}
 @media(min-width:760px){.couple{grid-template-columns:1fr auto 1fr;align-items:center}}
-.person{padding:28px 18px 26px}
-.pmed{width:136px;height:136px;margin:0 auto 10px;position:relative}
-.pmed img{position:absolute;inset:14px;width:108px;height:108px;border-radius:50%;object-fit:cover;box-shadow:0 10px 24px -10px rgba(109,15,34,.7)}
-.pmed svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 50s linear infinite}
-.pmed .ini{position:absolute;inset:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:58px;color:#fff;text-shadow:0 2px 12px rgba(60,0,10,.8);background:radial-gradient(circle,rgba(80,0,15,.35),rgba(80,0,15,.05) 70%)}
-.person h3{font-weight:400;font-size:clamp(42px,12vw,54px);line-height:1.15;color:var(--rose-d);padding:0 .1em}
+.person{padding:34px 18px 30px;position:relative}
+.person::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,93,.45);border-radius:18px;pointer-events:none}
+.person h3{font-weight:400;font-size:clamp(36px,10.4vw,48px);line-height:1.15;color:var(--rose-d);padding:0 .1em}
 body.lang-bn .person h3{font-size:clamp(28px,8vw,36px)}
 .person .rel{font-size:21px;color:var(--rose);margin-top:6px}
 .person .par{font-size:23px;color:var(--wine);margin-top:0;line-height:1.35}
 body.lang-bn .person .rel{font-size:15px}body.lang-bn .person .par{font-size:16.5px}
-.amp{justify-self:center;font-size:56px;line-height:1;color:var(--gold-d)}
+.amp{justify-self:center;font-size:44px;line-height:1.2;color:var(--gold-d)}
 .subhead{margin:70px 0 26px}
 .subhead .lbl{font-size:22px;color:var(--rose)}
 .subhead h3{font-weight:400;font-size:clamp(40px,11vw,58px);line-height:1.15;color:var(--wine)}
@@ -268,8 +267,8 @@ body.lang-bn .step h4{font-size:21px}body.lang-bn .step p{font-size:16px;line-he
 /* events */
 #events{background:var(--blush);padding-top:0}
 .evtop{position:relative;height:min(78vh,640px);margin:0 -20px -260px;display:flex;align-items:flex-start;justify-content:center;padding-top:90px;overflow:hidden}
-.evtop .bgimg{animation:kenburns 30s ease-in-out infinite alternate}
-.evtop::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(60,4,14,.55),rgba(109,15,34,.35) 40%,rgba(253,241,244,0) 70%,var(--blush) 98%)}
+
+.evtop::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(42,6,16,.2),rgba(109,15,34,0) 45%,rgba(163,18,63,.25) 66%,rgba(236,140,170,.6) 82%,var(--blush) 97%)}
 .evtop .head{position:relative;z-index:2}
 .evtop .head h2{color:#fff;text-shadow:0 4px 24px rgba(60,0,10,.6)}
 .evtop .head .lbl{color:var(--gold-l)}
@@ -324,11 +323,11 @@ details.map iframe{width:100%;height:230px;border:0;border-radius:14px;margin-to
 .draw.in .fo{fill:var(--gold);transition-delay:1.9s !important}
 
 /* guests */
-#guests{background:var(--blush);padding-top:0}
-.gtop{position:relative;height:min(70vh,560px);margin:0 -20px -300px;overflow:hidden}
+#guests{padding-top:0}
+.gtop{position:relative;height:min(46vh,360px);margin:0 -20px -130px;overflow:hidden}
 .gtop .bgimg{object-position:center top}
 .gtop::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(253,241,244,0) 20%,rgba(253,241,244,.75) 62%,var(--blush) 92%)}
-#guests .head{position:relative;z-index:2;margin-top:-90px}
+#guests .head{position:relative;z-index:2;margin-top:0}
 #guests .head{padding:26px 0 10px;background:radial-gradient(60% 60% at 50% 50%,rgba(255,250,251,.9),rgba(255,250,251,.55) 55%,rgba(255,250,251,0) 75%)}
 #guests .head .lbl{color:var(--rose-d)}
 .letter{max-width:600px;margin:0 auto;padding:30px 22px 28px;position:relative}
@@ -340,8 +339,8 @@ body.lang-bn .gmsg{font-size:17px;line-height:1.85}
 
 /* blessings */
 #blessings{background:#3a0712;color:#fff4f6}
-#blessings .bgimg{opacity:.9}
-#blessings::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(58,7,18,.72),rgba(109,15,34,.55) 50%,rgba(58,7,18,.8))}
+#blessings .bgimg{opacity:1}
+#blessings::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(42,6,16,.35),rgba(42,6,16,.15) 50%,rgba(42,6,16,.45))}
 #blessings .head h2{color:#fff}
 #blessings .head .lbl{color:var(--gold-l)}
 .verse{max-width:620px;margin:0 auto}
@@ -365,8 +364,7 @@ body.lang-bn .duac .mean{font-size:16.5px}
 body.lang-bn .duac .src{font-size:13px}
 
 /* contacts */
-#contacts{background:var(--blush)}
-#contacts .bgimg{opacity:.18}
+
 .contacts{max-width:520px;margin:0 auto;padding:8px 22px}
 .phone{padding:22px 0;display:flex;flex-direction:column;align-items:center}
 .phone+.phone{border-top:1px dashed rgba(163,18,63,.25)}
@@ -386,8 +384,8 @@ body.lang-bn .duac .src{font-size:13px}
 
 /* footer */
 footer{position:relative;text-align:center;padding:110px 22px calc(130px + env(safe-area-inset-bottom));color:#fff;overflow:hidden;background:#2a0610}
-footer .bgimg{opacity:.9}
-footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--blush) 0,rgba(253,241,244,0) 14%,rgba(42,6,16,.55) 40%,rgba(42,6,16,.8))}
+footer .bgimg{opacity:1}
+footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--blush) 0,rgba(236,140,170,.55) 6%,rgba(163,18,63,.25) 13%,rgba(42,6,16,0) 22%,rgba(42,6,16,.2) 45%,rgba(42,6,16,.45))}
 footer>*{position:relative;z-index:2}
 footer .lbl{font-size:24px;color:var(--gold-l)}
 footer .names{font-weight:400;font-size:clamp(54px,15vw,84px);line-height:1.15;margin:6px 0;padding:0 .1em}
@@ -467,20 +465,20 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ INTRO ============ -->
 <div id="intro" role="dialog" aria-label="Wedding invitation">
-  <div class="cur l"><img src="assets/img/drapes.jpg" alt=""></div>
-  <div class="cur r"><img src="assets/img/drapes.jpg" alt=""></div>
+  <div class="cur l"></div>
+  <div class="cur r"></div>
   <div class="tie"></div>
   <div class="stage">
     <div class="arch">
       <p class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
       <div class="mring">
         <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="c1" cx="75" cy="75" r="70" pathLength="1"/><g class="rot"><circle class="c2" cx="75" cy="75" r="63" pathLength="100"/></g></svg>
-        <span class="mono nm">A<i class="ai">&amp;</i>N</span>
+        <span class="mono nm">N<i class="ai">&amp;</i>A</span>
       </div>
       <p class="dear" id="introDear" hidden></p>
       <p class="youare" data-t="ui.youAre"></p>
       <h1 class="invited" id="invited"></h1>
-      <p class="ofline"><span data-t="ui.ofLine"></span><br><span class="nm" data-t="bride.short"></span> <span class="ai" style="color:var(--gold-d)">&amp;</span> <span class="nm" data-t="groom.short"></span></p>
+      <p class="ofline"><span data-t="ui.ofLine"></span><br><span class="nm" data-t="groom.short"></span> <span class="nm wd" data-t="ui.weds"></span> <span class="nm" data-t="bride.short"></span></p>
       <button class="openbtn" id="openBtn" data-t="ui.open"></button>
     </div>
   </div>
@@ -489,7 +487,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 <main>
 <!-- ============ HERO ============ -->
 <header id="hero">
-  <img class="bgimg" src="assets/img/silk.jpg" alt="">
+  <img class="bgimg" src="assets/img/bg-hero.jpg" alt="">
   <div class="lights" id="lights" aria-hidden="true"></div>
   <div id="sparks" aria-hidden="true"></div>
   <div class="hero-in">
@@ -497,9 +495,9 @@ body:not(.lang-bn) .toast{font-size:15px}
     <div class="ring" style="--i:1">
       <svg id="ringSvg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
       <div class="names">
-        <span class="nm rosegold b" data-t="bride.short"></span>
-        <span class="amp ai">&amp;</span>
-        <span class="nm rosegold g" data-t="groom.short"></span>
+        <span class="nm rosegold b" data-t="groom.short"></span>
+        <span class="nm amp" data-t="ui.weds"></span>
+        <span class="nm rosegold g" data-t="bride.short"></span>
       </div>
     </div>
     <div class="hdate" style="--i:2"><i></i><span id="heroDate"></span><i></i></div>
@@ -511,7 +509,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ COUNTDOWN ============ -->
 <section id="countdown" class="sec">
-  <img class="bgimg" src="assets/img/roses-fall.jpg" alt="" loading="lazy">
+  <img class="bgimg" src="assets/img/bg-dark.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="head"><span class="lbl" data-t="ui.countEyebrow"></span><h2><span data-t="ui.countTitle"></span></h2><p id="cdFor"></p></div>
     <div class="count rv" id="cdBox">
@@ -526,18 +524,15 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ COUPLE + HOW WE MET ============ -->
 <section id="couple" class="sec">
-  <img class="bgimg" src="assets/img/damask.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="head"><span class="lbl" data-t="ui.coupleEyebrow"></span><h2><span data-t="ui.coupleTitle"></span></h2><svg class="flour" viewBox="0 0 170 22"><path pathLength="1" d="M2 11C30 11 40 3 60 11S80 19 85 11M168 11C140 11 130 3 110 11S90 19 85 11"/><path class="f" d="M85 4l4 7-4 7-4-7z"/></svg></div>
     <div class="couple">
       <article class="person card rv">
-        <div class="pmed"><img src="assets/img/roses-circle.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 136"><circle cx="68" cy="68" r="66" fill="none" stroke="#c9a25d" stroke-width="1.2"/><circle cx="68" cy="68" r="61" fill="none" stroke="#c9a25d" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/></svg><span class="ini nm ini-b"></span></div>
-        <h3 class="nm" data-t="bride.name"></h3><p class="rel" data-t="ui.daughterOf"></p><p class="par" data-t="bride.parents"></p>
-      </article>
-      <div class="amp ai rv d1">&amp;</div>
-      <article class="person card rv d2">
-        <div class="pmed"><img src="assets/img/roses-circle.jpg" alt="" loading="lazy"><svg viewBox="0 0 136 136"><circle cx="68" cy="68" r="66" fill="none" stroke="#c9a25d" stroke-width="1.2"/><circle cx="68" cy="68" r="61" fill="none" stroke="#c9a25d" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/></svg><span class="ini nm ini-g"></span></div>
         <h3 class="nm" data-t="groom.name"></h3><p class="rel" data-t="ui.sonOf"></p><p class="par" data-t="groom.parents"></p>
+      </article>
+      <div class="amp nm rv d1" data-t="ui.weds"></div>
+      <article class="person card rv d2">
+        <h3 class="nm" data-t="bride.name"></h3><p class="rel" data-t="ui.daughterOf"></p><p class="par" data-t="bride.parents"></p>
       </article>
     </div>
     <div class="subhead rv"><span class="lbl" data-t="ui.storyEyebrow"></span><h3 data-t="ui.storyTitle"></h3></div>
@@ -548,7 +543,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 <!-- ============ EVENTS ============ -->
 <section id="events" class="sec">
   <div class="evtop">
-    <img class="bgimg" src="assets/img/carpet.jpg" alt="" loading="lazy">
+    <img class="bgimg" src="assets/img/bg-dark.jpg" alt="" loading="lazy">
     <div class="head"><span class="lbl" data-t="ui.eventsEyebrow"></span><h2><span data-t="ui.eventsTitle"></span></h2><p data-t="ui.eventsSub"></p></div>
   </div>
   <div class="wrap wide"><div class="events" id="eventList"></div></div>
@@ -556,7 +551,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ GUESTS ============ -->
 <section id="guests" class="sec">
-  <div class="gtop"><img class="bgimg" src="assets/img/bougainvillea.jpg" alt="" loading="lazy"></div>
+  <div class="gtop"><img class="bgimg" src="assets/img/bg-band.jpg" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="head"><span class="lbl" data-t="ui.guestsEyebrow"></span><h2><span data-t="ui.guestsTitle"></span></h2></div>
     <div class="letter card rv">
@@ -568,7 +563,7 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ BLESSINGS ============ -->
 <section id="blessings" class="sec">
-  <img class="bgimg" src="assets/img/maroon-silk.jpg" alt="" loading="lazy">
+  <img class="bgimg" src="assets/img/bg-dark.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="head"><span class="lbl" data-t="ui.versesEyebrow"></span><h2><span data-t="ui.versesTitle"></span></h2></div>
     <div id="verseList"></div>
@@ -586,7 +581,6 @@ body:not(.lang-bn) .toast{font-size:15px}
 
 <!-- ============ CONTACTS ============ -->
 <section id="contacts" class="sec">
-  <img class="bgimg" src="assets/img/pink-petals.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="head"><h2><span data-t="ui.contactsTitle"></span></h2></div>
     <div class="contacts card rv" id="rsvpList"></div>
@@ -603,15 +597,15 @@ body:not(.lang-bn) .toast{font-size:15px}
 </main>
 
 <footer>
-  <img class="bgimg" src="assets/img/rose-arch.jpg" alt="" loading="lazy">
+  <img class="bgimg" src="assets/img/bg-dark.jpg" alt="" loading="lazy">
   <p class="lbl" data-t="ui.withLove"></p>
-  <p class="names nm goldtxt"><span data-t="bride.short"></span> &amp; <span data-t="groom.short"></span></p>
+  <p class="names nm goldtxt"><span data-t="groom.short"></span> <span data-t="ui.weds"></span> <span data-t="bride.short"></span></p>
   <p class="fam" data-t="families"></p>
   <div class="btns" style="margin-top:24px">
     <button class="btn solid" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 00-2.4 1.2l-6.7-3.4a3 3 0 000-1.6l6.7-3.4A3 3 0 1015 7l-6.7 3.4a3 3 0 100 3.2L15 17a3 3 0 103-1z"/></svg><span data-t="ui.share"></span></button>
   </div>
   <p class="made" data-t="ui.made"></p>
-  <p class="hash">#ASIFAWEDSNOMAN</p>
+  <p class="hash">#NOMANWEDSASIFA</p>
 </footer>
 
 <nav id="nav" aria-label="Sections">
@@ -651,7 +645,7 @@ var UI = {
     cardsEyebrow:"Keepsakes",cardsTitle:"Invitation Cards",cardsSub:"Tap a card to view or save it",save:"Save card",
     withLove:"With love & gratitude",share:"Share invitation",copied:"Link copied — share it anywhere",made:"Crafted with love by the groom",
     nHome:"Home",nCouple:"Couple",nEvents:"Events",nDua:"Du'a",nContact:"Contact",lang:"বাংলা",moment:"Moment ",
-    duaText:"Barakallahu lakuma, wa baraka 'alaikuma, wa jama'a bainakuma fi khair. May Allah bless you both, Asifa & Noman. 🤍"},
+    duaText:"Barakallahu lakuma, wa baraka 'alaikuma, wa jama'a bainakuma fi khair. May Allah bless you both, Noman & Asifa. 🤍",weds:"weds"},
   bn:{youAre:"আপনাকে",invitedWord:"সাদর আমন্ত্রণ",ofLine:"শুভ বিবাহ উদযাপনে —",open:"আমন্ত্রণপত্র খুলুন",
     forever:"শুরু করছে জীবনের নতুন অধ্যায়",scroll:"নিচে দেখুন",
     countEyebrow:"ক্ষণগণনা",countTitle:"আর মাত্র কিছুদিন",until:"",days:"দিন",hours:"ঘণ্টা",minutes:"মিনিট",seconds:"সেকেন্ড",
@@ -668,7 +662,7 @@ var UI = {
     cardsEyebrow:"স্মারক",cardsTitle:"নিমন্ত্রণ পত্র",cardsSub:"কার্ড দেখতে বা সেভ করতে ট্যাপ করুন",save:"কার্ড সেভ করুন",
     withLove:"ভালোবাসা ও কৃতজ্ঞতাসহ",share:"নিমন্ত্রণ শেয়ার করুন",copied:"লিংক কপি হয়েছে — যেকোনো জায়গায় শেয়ার করুন",made:"বর নিজ হাতে ভালোবাসা দিয়ে তৈরি করেছেন",
     nHome:"হোম",nCouple:"বর-কনে",nEvents:"অনুষ্ঠান",nDua:"দোয়া",nContact:"যোগাযোগ",lang:"English",moment:"মুহূর্ত ",
-    duaText:"বারাকাল্লাহু লাকুমা, ওয়া বারাকা আলাইকুমা, ওয়া জামাআ বাইনাকুমা ফি খাইর। আল্লাহ আসিফা ও নোমানকে বরকত দান করুন। 🤍"}
+    duaText:"বারাকাল্লাহু লাকুমা, ওয়া বারাকা আলাইকুমা, ওয়া জামাআ বাইনাকুমা ফি খাইর। আল্লাহ নোমান ও আসিফাকে বরকত দান করুন। 🤍",weds:"ও"}
 };
 var lang = W.defaultLanguage === "bn" ? "bn" : "en";
 try{ var sv=localStorage.getItem("wlang"); if(sv==="en"||sv==="bn") lang=sv; }catch(e){}
@@ -785,7 +779,7 @@ var SICON={
 /* ---------- builders ---------- */
 function bdISO(ev,w){ return evTime(ev,w).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
 function gcal(ev){
-  var title=ev.title.en+" — "+W.bride.short.en+" & "+W.groom.short.en, dates;
+  var title=ev.title.en+" — "+W.groom.short.en+" & "+W.bride.short.en, dates;
   if(ev.start){ dates=bdISO(ev)+"/"+bdISO(ev,ev.end?"end":"start"); }
   else { var d=ev.date.replace(/-/g,""), n=new Date(evTime(ev).getTime()+30*3600e3).toISOString().slice(0,10).replace(/-/g,""); dates=d+"/"+n; }
   var loc=[ev.venue.en,ev.address.en].filter(Boolean).join(", ");
@@ -793,7 +787,7 @@ function gcal(ev){
 function ics(ev){
   var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AsifaNoman//EN","BEGIN:VEVENT","UID:"+ev.date+"@asifa-noman","DTSTAMP:"+bdISO(ev)];
   if(ev.start){ lines.push("DTSTART:"+bdISO(ev),"DTEND:"+bdISO(ev,ev.end?"end":"start")); } else { lines.push("DTSTART;VALUE=DATE:"+ev.date.replace(/-/g,"")); }
-  lines.push("SUMMARY:"+ev.title.en+" — "+W.bride.short.en+" & "+W.groom.short.en);
+  lines.push("SUMMARY:"+ev.title.en+" — "+W.groom.short.en+" & "+W.bride.short.en);
   var loc=[ev.venue.en,ev.address.en].filter(Boolean).join(", "); if(loc) lines.push("LOCATION:"+loc.replace(/,/g,"\\,"));
   lines.push("END:VEVENT","END:VCALENDAR");
   var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar"})); a.download="wedding-"+ev.date+".ics";
@@ -958,7 +952,7 @@ document.getElementById("openBtn").addEventListener("click",openIt);
 /* ---------- share ---------- */
 var toast=document.getElementById("toast");
 document.getElementById("shareBtn").addEventListener("click",function(){
-  var url=location.origin+location.pathname, title=W.bride.short.en+" & "+W.groom.short.en+" — Wedding Invitation";
+  var url=location.origin+location.pathname, title=W.groom.short.en+" Weds "+W.bride.short.en+" — Wedding Invitation";
   if(navigator.share){ navigator.share({title:title,text:title,url:url}).catch(function(){}); return; }
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ toast.textContent=T("copied"); toast.classList.add("show"); setTimeout(function(){ toast.classList.remove("show"); },2600); })
   .catch(function(){ window.prompt("Copy this link:",url); }); });
