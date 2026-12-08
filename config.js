@@ -59,13 +59,13 @@ window.WEDDING = {
       picture: "hall",
       video: "assets/video/victoria",
       dress: [
-        { name: { en: "Sea green / Blue", bn: "সি-গ্রিন / নীল" }, color: "#2a8f86" },
+        { name: { en: "Petrol Teal Blue", bn: "পেট্রোল টিল ব্লু" }, color: "#0f5f6b" },
         { name: { en: "Ice blue",         bn: "আইস ব্লু" },       color: "#cfe8f1" }
       ]
     },
     {
       short:   { en: "Reception II", bn: "সংবর্ধনা ২" },
-      title:   { en: "Second Reception · At Our Home", bn: "দ্বিতীয় সংবর্ধনা · নিজ বাসভবনে" },
+      title:   { en: "Second Reception", bn: "দ্বিতীয় সংবর্ধনা" },
       date:    "2027-01-04",
       start:   "13:00",
       end:     "15:00",
@@ -141,7 +141,14 @@ window.WEDDING = {
   },
 
   /* Printed invitation cards shown on the site (files in the assets folder). */
-  cards: ["assets/card-invitation.jpg", "assets/card-wedding.jpg", "assets/card-bouvat.jpg"],
+  cards: [
+    "assets/cards/01-cover-roses.jpg",
+    "assets/cards/02-invitation-english.jpg",
+    "assets/cards/03-invitation-bangla.jpg",
+    "assets/cards/04-reception-victoria.jpg",
+    "assets/cards/05-reception-home.jpg",
+    "assets/cards/06-cover-leaves.jpg"
+  ],
 
   /* Language the site opens in: "en" or "bn". */
   defaultLanguage: "en",
